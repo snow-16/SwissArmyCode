@@ -16,12 +16,7 @@ namespace Snow.SwissArmyCode.Unique
             _probTable = new(table.Select(e => new ProbSet<T>(1, e)));
         }
 
-        public T NextSimple()
-        {
-            return Next().Prize;
-        }
-
-        public ProbSet<T> Next()
+        private ProbSet<T> Next()
         {
             if(_probTable.Count == 0)
             {
@@ -44,6 +39,11 @@ namespace Snow.SwissArmyCode.Unique
             }
 
             return _probTable.Last();
+        }
+
+        public T NextSimple()
+        {
+            return Next().Prize;
         }
 
         public T[] NextNoDuplicates(int count)
